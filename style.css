@@ -621,10 +621,6 @@ section[id] {
   border-top: 1px solid var(--border-subtle);
 }
 
-.plain-list-muted {
-  color: var(--muted);
-}
-
 .section-note {
   margin: 1rem 0 0;
   color: var(--muted);
