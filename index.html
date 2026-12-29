@@ -53,9 +53,10 @@
 
             <h1 id="hero-heading">An immutable Linux firewall platform.</h1>
             <p class="lead">
-              Andaru ships as a signed, Fedora CoreOS&ndash;based <code>bootc</code> image for
-              <code>x86_64</code> and <code>aarch64</code>, with version-checked configuration,
-              rollback-timed applies, and privilege separation between the engine and web UI.
+              Andaru is an immutable, Fedora CoreOS&ndash;based firewall appliance for
+              <code>x86_64</code> and <code>aarch64</code>, with signed OS updates, version-checked
+              configuration, rollback-timed applies, and privilege separation between the engine and
+              web UI.
             </p>
 
             <div class="actions">
@@ -67,7 +68,7 @@
             <dl class="hero-facts">
               <div>
                 <dt>Base OS</dt>
-                <dd>Fedora CoreOS (<code>bootc</code>)</dd>
+                <dd>Fedora CoreOS (immutable)</dd>
               </div>
               <div>
                 <dt>Architectures</dt>
@@ -106,7 +107,7 @@
                 <div class="layer">
                   <div class="layer-head">
                     <span class="layer-name">Fedora CoreOS base</span>
-                    <span class="layer-priv">signed OCI / bootc</span>
+                    <span class="layer-priv">immutable &middot; signed</span>
                   </div>
                   <div class="layer-detail">nftables, systemd-networkd, confined add-ons, rollback deployments.</div>
                 </div>
@@ -142,9 +143,9 @@
             <span class="card-kicker">01 &middot; Image</span>
             <h3>Immutable, signed OS updates</h3>
             <p>
-              Updates ship as signed OCI images via <code>bootc</code> and are verified against
-              Andaru's cosign key before staging. You can roll back to the previous deployment or
-              run a factory reset to return to a clean installation.
+              Updates are delivered as signed OCI images and verified against Andaru's cosign key
+              before staging. You can roll back to the previous deployment or run a factory reset to
+              return to a clean installation.
             </p>
           </article>
 
