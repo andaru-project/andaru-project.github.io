@@ -11,8 +11,8 @@
   --chrome-elevated-2: #24384c;
   --chrome-border: #2a4054;
   --chrome-text: #f4f7fa;
-  --chrome-muted: #b4c4d4;
-  --chrome-dim: #8499ae;
+  --chrome-muted: #c2d0de;
+  --chrome-dim: #9fb3c7;
   --accent: #ffb21c;
   --accent-bg: rgba(255, 178, 28, 0.13);
   --accent-border: rgba(255, 178, 28, 0.42);
@@ -49,19 +49,19 @@
     --chrome-elevated-2: #1d2e3f;
     --chrome-border: #243647;
     --chrome-text: #f0f4f8;
-    --chrome-muted: #a7b8c9;
-    --chrome-dim: #7c91a6;
+    --chrome-muted: #b8c8d8;
+    --chrome-dim: #95abc0;
 
     --ground: #12181f;
     --surface: #19212a;
     --surface-tint: #151c24;
     --ink: #e8edf2;
-    --muted: #9aa9b8;
-    --border: #2c3946;
-    --border-subtle: #222d38;
+    --muted: #a6b5c4;
+    --border: #334354;
+    --border-subtle: #253240;
 
-    --primary: #4a97bf;
-    --primary-hover: #6cb0d4;
+    --primary: #62add4;
+    --primary-hover: #85c3e3;
     --primary-ink: #0b1620;
 
     --code-bg: #10161d;
@@ -321,8 +321,8 @@ section[id] {
   max-width: 35rem;
 }
 
-.hero .lead code {
-  background: rgba(255, 255, 255, 0.09);
+.hero code {
+  background: rgba(255, 255, 255, 0.1);
   border-color: var(--chrome-border);
   color: var(--chrome-text);
 }
@@ -756,9 +756,9 @@ section[id] {
 }
 
 .tab-btn[aria-selected="true"] {
-  background: var(--chrome);
-  border-color: var(--chrome);
-  color: var(--chrome-text);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .tab-panel {
@@ -795,8 +795,13 @@ code {
   font-size: 0.865em;
   background: var(--code-bg);
   border: 1px solid var(--border-subtle);
+  color: var(--ink);
   padding: 0.1em 0.35em;
   border-radius: 4px;
+}
+
+a code {
+  color: inherit;
 }
 
 .cmd-block {
