@@ -195,7 +195,17 @@
 
         <div class="grid-3">
           <article class="card">
-            <h3>Networking</h3>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2.5" width="4" height="3.5" rx="0.8"/>
+                  <rect x="10" y="2.5" width="4" height="3.5" rx="0.8"/>
+                  <rect x="6" y="10" width="4" height="3.5" rx="0.8"/>
+                  <path d="M4 6v2h8V6M8 8v2"/>
+                </svg>
+              </span>
+              <h3>Networking</h3>
+            </div>
             <p>
               Interfaces, routing, addressing, and live link diagnostics without coupling
               management access to a single physical port layout.
@@ -213,7 +223,14 @@
           </article>
 
           <article class="card">
-            <h3>Firewall &amp; NAT</h3>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 1.8 2.8 3.8v3.9c0 3.2 2.2 5.6 5.2 6.5 3-.9 5.2-3.3 5.2-6.5V3.8Z"/>
+                </svg>
+              </span>
+              <h3>Firewall &amp; NAT</h3>
+            </div>
             <p>
               Ordered <code>nftables</code> rules with version-checked reordering, inbound and
               outbound NAT, live connection tracking, and syslog forwarding.
@@ -228,8 +245,12 @@
             </ul>
           </article>
 
-          <article class="card">
-            <h3>pfBlockerNG</h3>
+          <article class="card card-pfb">
+            <div class="card-head">
+              <img src="assets/pfblockerng-icon.svg" alt="" width="28" height="28" class="card-icon-img">
+              <h3><a href="https://pfblockerng.com/" target="_blank" rel="noopener">pfBlockerNG</a></h3>
+              <span class="card-badge">Built-in</span>
+            </div>
             <p>
               Native integration with pfBlockerNG Core and Outpost for IPv4/IPv6 blocklists, feed
               catalogs, country lists, and temporary address unlocks without a full apply.
@@ -243,7 +264,15 @@
           </article>
 
           <article class="card">
-            <h3>VPN</h3>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="10" height="6.8" rx="1.4"/>
+                  <path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/>
+                </svg>
+              </span>
+              <h3>VPN</h3>
+            </div>
             <p>
               Site-to-site and remote access tunnels managed through the same save/preview/apply
               lifecycle as core networking.
@@ -257,7 +286,15 @@
           </article>
 
           <article class="card">
-            <h3>Certificates &amp; services</h3>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="6.2" r="3.6"/>
+                  <path d="M5.7 9.1 4.8 14l3.2-1.6L11.2 14l-.9-4.9"/>
+                </svg>
+              </span>
+              <h3>Certificates &amp; services</h3>
+            </div>
             <p>
               Automated ACME v2 issuance and renewal that notifies core services and subscribed
               add-ons, plus Dynamic DNS and UPnP/NAT-PMP.
@@ -271,7 +308,18 @@
           </article>
 
           <article class="card">
-            <h3>Sync, access &amp; ops</h3>
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="4" r="2"/>
+                  <circle cx="11" cy="12" r="2"/>
+                  <path d="M5 6v3a3 3 0 0 0 3 3h1"/>
+                  <circle cx="11" cy="4" r="2"/>
+                  <path d="M11 6v4"/>
+                </svg>
+              </span>
+              <h3>Sync, access &amp; ops</h3>
+            </div>
             <p>
               Git settings sync with <code>age</code>-encrypted secrets and active/standby roles,
               OIDC SSO (Authentik, Authelia, VoidAuth), RBAC, and observability.
