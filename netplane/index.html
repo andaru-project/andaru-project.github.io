@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andaru Netplane — One map of your whole network</title>
+  <meta name="description" content="Andaru Netplane maps the connections between devices from different manufacturers: OpenWrt, UniFi, pfSense, OPNsense, SNMP switches and Andaru. Run it in Home Assistant, as a container, or inside Andaru.">
+  <meta name="theme-color" content="#152330">
+  <link rel="canonical" href="https://andaru.io/netplane/">
+  <link rel="icon" href="../assets/andaru-icon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="Andaru Netplane — One map of your whole network">
+  <meta property="og:description" content="See how switches, access points and routers from different manufacturers connect. Runs in Home Assistant, as a container, or inside Andaru.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andaru.io/netplane/">
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Andaru Netplane home">
+        <img src="../assets/andaru-icon.svg" alt="" width="28" height="28" class="brand-mark">
+        <span class="brand-name">Andaru <span class="brand-sub">Netplane</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#shows">What it shows</a>
+        <a href="#devices">Devices</a>
+        <a href="#run">Run it</a>
+        <a href="../">Andaru firewall</a>
+        <a class="nav-github" href="https://github.com/andaru-project/andaru/blob/main/packaging/netplane/README.md" target="_blank" rel="noopener">Setup guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-row" aria-label="Project status">
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>First alpha upcoming</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Keep the router you have</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Free Software</span>
+            </div>
+
+            <h1 id="hero-heading">One map of your whole network.</h1>
+            <p class="lead">
+              Andaru Netplane puts switches, access points and routers from different
+              manufacturers on one map. It runs in Home Assistant, as a container, or inside
+              the Andaru firewall.
+            </p>
+
+            <div class="actions">
+              <a class="button button-accent" href="#run">Run it</a>
+              <a class="button" href="#devices">Supported devices</a>
+            </div>
+          </div>
+
+          <aside class="schematic" aria-labelledby="questions-heading">
+            <div class="schematic-bar">
+              <span id="questions-heading">Questions it answers</span>
+            </div>
+            <ul class="stack">
+              <li class="layer">
+                <span class="layer-name">Which port is this device on?</span>
+                <span class="layer-detail">Look up a device by its IP or MAC address.</span>
+              </li>
+              <li class="layer">
+                <span class="layer-name">Where does this VLAN stop?</span>
+                <span class="layer-detail">Follow a VLAN from switch to switch and see where it breaks.</span>
+              </li>
+              <li class="layer">
+                <span class="layer-name">What is connected to what?</span>
+                <span class="layer-detail">A map of the links between switches, routers, access points and clients.</span>
+              </li>
+              <li class="layer">
+                <span class="layer-name">Can the router reach it?</span>
+                <span class="layer-detail">Run ping or traceroute from a supported router.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shows" aria-labelledby="shows-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">What it shows</p>
+          <h2 id="shows-heading">What you can look up</h2>
+          <p class="section-intro">
+            Netplane maps your network and runs diagnostics. It does not change your
+            devices' settings; managing them from Netplane is planned.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-accent">
+            <h3>The map</h3>
+            <p>
+              How your switches, routers and access points link together, and which
+              devices connect to each one.
+            </p>
+          </article>
+
+          <article class="card card-accent">
+            <h3>Devices and clients</h3>
+            <p>
+              Port status, VLANs, Wi-Fi networks, fiber module readings, and the clients
+              on each device, wired or wireless.
+            </p>
+          </article>
+
+          <article class="card card-accent">
+            <h3>Diagnostics</h3>
+            <p>
+              Trace a VLAN across switches to find where it stops or where two ports
+              disagree, and run ping or traceroute from a supported router.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="devices" aria-labelledby="devices-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Devices</p>
+          <h2 id="devices-heading">Supported devices</h2>
+          <p class="section-intro">
+            What Netplane needs to read a device differs from one to the next. The
+            <a href="https://github.com/andaru-project/andaru/blob/main/packaging/netplane/README.md#drivers" target="_blank" rel="noopener">setup guide</a>
+            lists the account and permissions for each.
+          </p>
+        </div>
+
+        <div class="list-box">
+          <ul class="driver-list">
+            <li><strong>Andaru</strong><span>The firewall it runs on, and other Andaru firewalls. Ping and traceroute.</span></li>
+            <li><strong>OpenWrt</strong><span>Routers, access points and DSA switches. Ping and traceroute.</span></li>
+            <li><strong>pfSense</strong><span>With the REST API package, v2. Ping from v2.7.0.</span></li>
+            <li><strong>OPNsense</strong><span>Version 25.1 or later. Ping.</span></li>
+            <li><strong>UniFi</strong><span>Through your UniFi controller.</span></li>
+            <li><strong>RTLPlayground</strong><span>Switches running the RTLPlayground firmware.</span></li>
+            <li><strong>Other managed switches</strong><span>SNMP v2c or v3.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Run it</p>
+          <h2 id="run-heading">Three ways to run it</h2>
+          <p class="section-intro">
+            It is the same Netplane in all three.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>In Home Assistant</h3>
+            <p>
+              Add <code>https://github.com/andaru-project/netplane-ha</code> as a repository
+              in the add-on store and install Andaru Netplane. List your devices in
+              <code>/config/netplane.yaml</code>, and the map opens in the Home Assistant
+              sidebar, with no extra port to expose.
+            </p>
+            <p>
+              An optional integration lets your automations react when a device or your
+              internet connection goes down, when someone arrives, or when PoE power use
+              changes. Install it separately from the same repository; it is not part of
+              the add-on, and it needs an API token.
+            </p>
+            <p>
+              <a href="https://github.com/andaru-project/netplane-ha" target="_blank" rel="noopener">Home Assistant add-on &rarr;</a>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>On its own</h3>
+            <p>
+              Run the container image <code>ghcr.io/andaru-project/netplane</code>, or a
+              single binary from
+              <a href="https://github.com/andaru-project/andaru/releases" target="_blank" rel="noopener">GitHub Releases</a>,
+              on Linux (amd64 or arm64). Alpha images are tagged with their version, not
+              <code>latest</code>.
+            </p>
+            <p>
+              List your devices in a configuration file and set a token to sign in with.
+            </p>
+            <p>
+              <a href="https://github.com/andaru-project/andaru/blob/main/packaging/netplane/README.md" target="_blank" rel="noopener">Setup guide &rarr;</a>
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Inside Andaru</h3>
+            <p>
+              Netplane is part of the Andaru firewall, under Network. There is nothing to
+              install, and the firewall itself is already on the map.
+            </p>
+            <p>
+              <a href="../">About the Andaru firewall &rarr;</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-brand">
+        <img src="../assets/andaru-icon.svg" alt="" width="20" height="20">
+        <span>Andaru Project</span>
+      </span>
+      <div class="footer-links">
+        <a href="../">Andaru firewall</a>
+        <a href="https://github.com/andaru-project/andaru/blob/main/packaging/netplane/README.md" target="_blank" rel="noopener">Setup guide</a>
+        <a href="https://github.com/andaru-project/netplane-ha" target="_blank" rel="noopener">Home Assistant add-on</a>
+        <a href="https://github.com/andaru-project/andaru/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/andaru-project/andaru/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        <a href="https://github.com/sponsors/andrebrait" target="_blank" rel="noopener">Sponsor</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
