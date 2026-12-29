@@ -5,93 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andaru — Immutable Linux Firewall Platform</title>
   <meta name="description" content="Andaru is a Free Software firewall platform distributed as a signed, Fedora CoreOS-based image for x86_64 and aarch64.">
-  <meta property="og:title" content="Andaru">
-  <meta property="og:description" content="Free Software immutable Linux firewall platform, distributed as a signed Fedora CoreOS-based image.">
+  <meta name="theme-color" content="#152330">
+  <link rel="canonical" href="https://andaru.io/">
+  <link rel="icon" href="assets/andaru-icon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="Andaru — Immutable Linux Firewall Platform">
+  <meta property="og:description" content="Free Software immutable Linux firewall platform, distributed as a signed Fedora CoreOS-based image for x86_64 and aarch64.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andaru.io/">
-  <link rel="icon" href="assets/andaru-icon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="brand" href="/">
-        <img src="assets/andaru-icon.svg" alt="" width="28" height="28">
-        <span>Andaru</span>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Andaru home">
+        <img src="assets/andaru-icon.svg" alt="" width="28" height="28" class="brand-mark">
+        <span class="brand-path">
+          <span class="brand-org">andaru-project</span><span class="brand-sep">/</span><strong class="brand-name">andaru</strong>
+        </span>
+        <span class="badge">AGPL-3.0</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#design">Design</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#netplane">Netplane</a>
         <a href="#install">Install</a>
-        <a href="https://github.com/andaru-project/andaru">GitHub</a>
+        <a class="nav-github" href="https://github.com/andaru-project/andaru" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
+    <section id="top" class="hero" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <p class="hero-kicker">Immutable Linux Firewall</p>
-            <h1 id="hero-heading">Andaru</h1>
-            <p class="lead">
-              A Free Software firewall platform shipped as a signed, Fedora CoreOS&ndash;based
-              <code>bootc</code> image for <code>x86_64</code> and <code>aarch64</code>.
-            </p>
-            <ul class="hero-meta" aria-label="Project metadata">
-              <li>Pre-1.0 &middot; First alpha upcoming</li>
-              <li>GNU AGPL-3.0-or-later</li>
-              <li>Go + React + nftables</li>
-            </ul>
-            <div class="actions">
-              <a class="button button-accent" href="https://github.com/andaru-project/andaru">Source on GitHub</a>
-              <a class="button" href="https://github.com/andaru-project/andaru/releases">Releases</a>
-              <a class="button" href="#install">Install &amp; verify</a>
+            <div class="status-row" aria-label="Project status">
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>First alpha upcoming</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Pre-1.0</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Free Software</span>
             </div>
+
+            <h1 id="hero-heading">An immutable Linux firewall platform.</h1>
+            <p class="lead">
+              Andaru ships as a signed, Fedora CoreOS&ndash;based <code>bootc</code> image for
+              <code>x86_64</code> and <code>aarch64</code>, with version-checked configuration,
+              rollback-timed applies, and privilege separation between the engine and web UI.
+            </p>
+
+            <div class="actions">
+              <a class="button button-accent" href="https://github.com/andaru-project/andaru" target="_blank" rel="noopener">Source on GitHub</a>
+              <a class="button" href="#install">Install &amp; verify</a>
+              <a class="button button-ghost" href="https://github.com/andaru-project/andaru/releases" target="_blank" rel="noopener">Releases &rarr;</a>
+            </div>
+
+            <dl class="hero-facts">
+              <div>
+                <dt>Base OS</dt>
+                <dd>Fedora CoreOS (<code>bootc</code>)</dd>
+              </div>
+              <div>
+                <dt>Architectures</dt>
+                <dd><code>x86_64</code> &amp; <code>aarch64</code></dd>
+              </div>
+              <div>
+                <dt>Packet filter</dt>
+                <dd><code>nftables</code> + pfBlockerNG</dd>
+              </div>
+            </dl>
           </div>
 
           <aside class="schematic" aria-label="Andaru process and apply architecture">
-            <div class="schematic-title">
-              <span>Appliance architecture</span>
+            <div class="schematic-bar">
+              <span>appliance / process boundaries</span>
               <span class="schematic-tag">SELinux + cosign</span>
             </div>
-            <div class="stack">
-              <div class="layer">
-                <div class="layer-head">
-                  <span class="layer-name">andaru-web</span>
-                  <span class="layer-priv">unprivileged</span>
+            <div class="schematic-body">
+              <div class="stack">
+                <div class="layer">
+                  <div class="layer-head">
+                    <span class="layer-name">andaru-web</span>
+                    <span class="layer-priv">unprivileged</span>
+                  </div>
+                  <div class="layer-detail">HTTPS listener and embedded web UI; no direct root or database authority.</div>
                 </div>
-                <div class="layer-detail">HTTPS listener and embedded web UI; no direct root or database authority.</div>
-              </div>
-              <div class="stack-arrow" aria-hidden="true">&darr; local Unix socket &middot; OpenAPI 3.1</div>
-              <div class="layer layer-boundary">
-                <div class="layer-head">
-                  <span class="layer-name">andaru-engine</span>
-                  <span class="layer-priv">root-local</span>
+                <div class="stack-arrow" aria-hidden="true">&darr; local Unix socket &middot; OpenAPI 3.1</div>
+                <div class="layer layer-boundary">
+                  <div class="layer-head">
+                    <span class="layer-name">andaru-engine</span>
+                    <span class="layer-priv">root-local</span>
+                  </div>
+                  <div class="layer-detail">Auth, RBAC, typed secrets, versioned config, diff preview, and timed rollback.</div>
                 </div>
-                <div class="layer-detail">Auth, RBAC, typed secrets, versioned config, diff preview, and timed rollback.</div>
-              </div>
-              <div class="stack-arrow" aria-hidden="true">&darr; atomic activation</div>
-              <div class="layer">
-                <div class="layer-head">
-                  <span class="layer-name">Fedora CoreOS base</span>
-                  <span class="layer-priv">signed OCI / bootc</span>
+                <div class="stack-arrow" aria-hidden="true">&darr; atomic activation</div>
+                <div class="layer">
+                  <div class="layer-head">
+                    <span class="layer-name">Fedora CoreOS base</span>
+                    <span class="layer-priv">signed OCI / bootc</span>
+                  </div>
+                  <div class="layer-detail">nftables, systemd-networkd, confined add-ons, rollback deployments.</div>
                 </div>
-                <div class="layer-detail">nftables, systemd-networkd, confined add-ons, rollback deployments.</div>
               </div>
-            </div>
-            <div class="flow-strip" aria-label="Configuration lifecycle">
-              <span class="flow-step">Save</span>
-              <span aria-hidden="true">&rarr;</span>
-              <span class="flow-step">Preview diff</span>
-              <span aria-hidden="true">&rarr;</span>
-              <span class="flow-step">Apply</span>
-              <span aria-hidden="true">&rarr;</span>
-              <span class="flow-step flow-step-accent">Confirm / auto-rollback</span>
+              <div class="flow-strip" aria-label="Configuration lifecycle">
+                <span class="flow-step">Save</span>
+                <span aria-hidden="true">&rarr;</span>
+                <span class="flow-step">Preview diff</span>
+                <span aria-hidden="true">&rarr;</span>
+                <span class="flow-step">Apply</span>
+                <span aria-hidden="true">&rarr;</span>
+                <span class="flow-step flow-step-accent">Confirm / auto-rollback</span>
+              </div>
             </div>
           </aside>
         </div>
@@ -282,7 +310,7 @@
             <p>
               Run it embedded in Andaru, as a single static binary or signed container image
               (<code>ghcr.io/andaru-project/netplane</code>), or via the
-              <a href="https://github.com/andaru-project/netplane-ha">Home Assistant add-on</a>
+              <a href="https://github.com/andaru-project/netplane-ha" target="_blank" rel="noopener">Home Assistant add-on</a>
               with Ingress and its Apache-2.0 integration.
             </p>
           </div>
@@ -290,9 +318,9 @@
           <div class="driver-box">
             <h4>Supported drivers</h4>
             <ul class="driver-list">
-              <li><strong>OpenWrt / DSA</strong><span>API + SSH · ping/traceroute</span></li>
-              <li><strong>pfSense</strong><span>REST API v2 · ping</span></li>
-              <li><strong>OPNsense</strong><span>REST API · ping</span></li>
+              <li><strong>OpenWrt / DSA</strong><span>API + SSH &middot; ping/traceroute</span></li>
+              <li><strong>pfSense</strong><span>REST API v2 &middot; ping</span></li>
+              <li><strong>OPNsense</strong><span>REST API &middot; ping</span></li>
               <li><strong>UniFi</strong><span>Native API</span></li>
               <li><strong>Managed switches</strong><span>SNMP v2c / v3</span></li>
             </ul>
@@ -313,40 +341,58 @@
           </p>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
-            <span class="card-kicker">Release &amp; pre-release</span>
-            <h3>Stable and next channels</h3>
+        <div class="tabs-root" data-tabs>
+          <div class="tabs-bar" role="tablist" aria-label="Distribution channels">
+            <button type="button" class="tab-btn" role="tab" id="tab-releases" data-tab="releases" aria-controls="panel-releases" aria-selected="true">Releases &amp; ISOs</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-nightly" data-tab="nightly" aria-controls="panel-nightly" aria-selected="false">Nightly builds</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-verify" data-tab="verify" aria-controls="panel-verify" aria-selected="false">Verify signatures</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-releases" data-panel="releases" aria-labelledby="tab-releases">
+            <h3>Release &amp; pre-release channels</h3>
             <p>
               Install ISOs are published on
-              <a href="https://github.com/andaru-project/andaru/releases">GitHub Releases</a>.
-              Release ISOs track <code>ghcr.io/andaru-project/andaru:stable</code>; pre-release
-              ISOs track <code>:next</code>. Signed images are mirrored to
+              <a href="https://github.com/andaru-project/andaru/releases" target="_blank" rel="noopener">GitHub Releases</a>.
+              A box installed from an ISO tracks its channel's moving tag: release ISOs track
+              <code>ghcr.io/andaru-project/andaru:stable</code> and pre-release ISOs track
+              <code>:next</code>. Signed images are mirrored to
               <code>quay.io/andaru-project/andaru</code> with unchanged signatures.
             </p>
-          </article>
+          </div>
 
-          <article class="card">
-            <span class="card-kicker">Development</span>
+          <div class="tab-panel" role="tabpanel" id="panel-nightly" data-panel="nightly" aria-labelledby="tab-nightly">
             <h3>Nightly builds</h3>
             <p>
               Daily builds from <code>main</code> are published at
-              <a href="https://github.com/andaru-project/andaru-nightly">andaru-nightly</a>
-              (<code>ghcr.io/andaru-project/andaru-nightly:nightly</code>) and signed with a
-              separate nightly key that cannot sign releases.
+              <a href="https://github.com/andaru-project/andaru-nightly" target="_blank" rel="noopener">andaru-nightly</a>
+              and signed with a separate nightly key that cannot sign releases. An installed box can
+              switch to nightlies with:
             </p>
-          </article>
-        </div>
-
-        <div class="verify-box">
-          <div class="verify-head">
-            <strong>Verify a release image with cosign</strong>
-            <span>Key: <a href="https://github.com/andaru-project/andaru/blob/main/image/cosign.pub"><code>image/cosign.pub</code></a></span>
+            <div class="cmd-block">
+              <div class="cmd-bar">
+                <span>Switch an installed box to nightly</span>
+                <button type="button" class="copy-btn" data-copy="cmd-nightly">Copy</button>
+              </div>
+              <pre><code id="cmd-nightly">bootc switch --enforce-container-sigpolicy ghcr.io/andaru-project/andaru-nightly:nightly</code></pre>
+            </div>
           </div>
-          <p>
-            SHA-256: <code class="fingerprint">91be11def530307f6afc91290006b25ea5ddfb4c3ce0e98f4bf9e8bb1899b3b7</code>
-          </p>
-          <pre><code>cosign verify --key image/cosign.pub ghcr.io/andaru-project/andaru:&lt;version&gt;</code></pre>
+
+          <div class="tab-panel" role="tabpanel" id="panel-verify" data-panel="verify" aria-labelledby="tab-verify">
+            <h3>Verify a release image with cosign</h3>
+            <p>
+              Every release image is signed with
+              <a href="https://github.com/andaru-project/andaru/blob/main/image/cosign.pub" target="_blank" rel="noopener"><code>image/cosign.pub</code></a>
+              (SHA-256: <code class="fingerprint">91be11def530307f6afc91290006b25ea5ddfb4c3ce0e98f4bf9e8bb1899b3b7</code>).
+              The appliance refuses any update that the key did not sign.
+            </p>
+            <div class="cmd-block">
+              <div class="cmd-bar">
+                <span>Verify with cosign</span>
+                <button type="button" class="copy-btn" data-copy="cmd-cosign">Copy</button>
+              </div>
+              <pre><code id="cmd-cosign">cosign verify --key image/cosign.pub ghcr.io/andaru-project/andaru:&lt;version&gt;</code></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -369,22 +415,22 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://github.com/andaru-project/andaru">andaru-project/andaru</a></td>
+                <td><a href="https://github.com/andaru-project/andaru" target="_blank" rel="noopener">andaru-project/andaru</a></td>
                 <td>Core engine, web UI, appliance image, installer, and Netplane server</td>
                 <td>AGPL-3.0-or-later</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/andaru-project/netplane-ha">andaru-project/netplane-ha</a></td>
+                <td><a href="https://github.com/andaru-project/netplane-ha" target="_blank" rel="noopener">andaru-project/netplane-ha</a></td>
                 <td>Home Assistant add-on manifest, wire schemas, Python client, and HA integration</td>
                 <td>AGPL-3.0-or-later / Apache-2.0</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/andaru-project/addons">andaru-project/addons</a></td>
+                <td><a href="https://github.com/andaru-project/addons" target="_blank" rel="noopener">andaru-project/addons</a></td>
                 <td>Add-on catalog for Andaru</td>
                 <td>Per add-on</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/andaru-project/andaru-nightly">andaru-project/andaru-nightly</a></td>
+                <td><a href="https://github.com/andaru-project/andaru-nightly" target="_blank" rel="noopener">andaru-project/andaru-nightly</a></td>
                 <td>Automated nightly builds from <code>main</code></td>
                 <td>AGPL-3.0-or-later</td>
               </tr>
@@ -402,11 +448,13 @@
         <span>Andaru Project</span>
       </span>
       <div class="footer-links">
-        <a href="https://github.com/andaru-project">GitHub organization</a>
-        <a href="https://github.com/andaru-project/andaru/issues">Issues</a>
-        <a href="https://github.com/sponsors/andrebrait">Sponsor</a>
+        <a href="https://github.com/andaru-project" target="_blank" rel="noopener">GitHub organization</a>
+        <a href="https://github.com/andaru-project/andaru/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/sponsors/andrebrait" target="_blank" rel="noopener">Sponsor</a>
       </div>
     </div>
   </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
