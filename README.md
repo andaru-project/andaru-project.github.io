@@ -1,2 +1,3 @@
 # andaru-project.github.io
-Website for Andaru
+
+Static website for [andaru.io](https://andaru.io), served directly by GitHub Pages with no build step.
