@@ -55,8 +55,8 @@
             <p class="lead">
               Andaru is an immutable, Fedora CoreOS&ndash;based firewall appliance for
               <code>x86_64</code> and <code>aarch64</code>, with signed OS updates, version-checked
-              configuration, rollback-timed applies, and privilege separation between the engine and
-              web UI.
+              configuration, rollback-timed applies, privilege separation, and a built-in
+              multi-vendor Netplane.
             </p>
 
             <div class="actions">
@@ -340,21 +340,23 @@
     <section class="section" id="netplane" aria-labelledby="netplane-heading">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Companion plane</p>
+          <p class="eyebrow">Multi-vendor control plane</p>
           <h2 id="netplane-heading">Andaru Netplane</h2>
           <p class="section-intro">
-            A driver-based network inventory, topology, and diagnostics plane for mixed environments.
-            Included inside Andaru, and also shipped standalone and for Home Assistant.
+            A driver-based network configuration, inventory, topology, and diagnostics plane for
+            heterogeneous networks. Built directly into Andaru, and also shipped standalone and for
+            Home Assistant.
           </p>
         </div>
 
         <div class="netplane-panel">
           <div>
-            <h3>One view across mixed network gear</h3>
+            <h3>Configure and inspect mixed-vendor gear from one UI</h3>
             <p>
-              Netplane builds a cross-vendor L2/L3 topology from LLDP, FDB, ARP, and wireless
-              associations, with MAC/IP lookup, port and SFP optical telemetry, and device-side
-              diagnostics where supported.
+              Andaru itself acts as the Netplane for the rest of your network &mdash; configuring
+              supported switches and routers, tracking VLAN flow, and building a cross-vendor L2/L3
+              topology from LLDP, FDB, ARP, and wireless associations, alongside MAC/IP lookup,
+              port and SFP optical telemetry, and device-side diagnostics.
             </p>
             <p>
               Run it embedded in Andaru, as a single static binary or signed container image
